@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="SkillSwap — A community platform to exchange skills, teach what you know, and learn what you love." />
+  <title>SkillXchange - Exchange Your skill and Build Connections</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <div class="modal-overlay" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Skill Matches</h2>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody">
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="SkillSwap Home">
+        <div class="logo-icon" aria-hidden="true">🔄</div>
+        <span class="logo-text">SkillXchange</span>
+      </a>
+      <p class="header-tagline">Teach what you know - and learn what you want</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="hero" aria-label="Hero section">
+        <h1>Exchange Your Skills<br />Build Connections.</h1>
+        <p>Build connections through skills, and grow through collaboration.</p>
+        <div class="hero-badges">
+          <span class="badge"><span class="badge-dot purple"></span>Learning</span>
+          <span class="badge"><span class="badge-dot blue"></span> Skill Matching</span>
+          <span class="badge"><span class="badge-dot teal"></span> Community </span>
+        </div>
+      </section>
+
+      <section class="register-section" id="register" aria-labelledby="registerTitle">
+        <div class="glass-card register-card">
+          <div class="section-header">
+            <div class="section-icon purple" aria-hidden="true">✨</div>
+            <div>
+              <h2 class="section-title" id="registerTitle">Join SkillXchange</h2>
+              <p class="section-subtitle">Register to share your skills and connect with others</p>
+            </div>
+          </div>
+
+          <form id="registerForm" novalidate autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="inputName">Enter Your Name :</label>
+                <input type="text" id="inputName" name="name" class="form-input" placeholder="e.g. John Doe"
+                  required maxlength="100" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inputEmail">Enter Email Add :</label>
+                <input type="email" id="inputEmail" name="email" class="form-input" placeholder="bob@example.com"
+                  required maxlength="150" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inputSkillHave">🟢 MY SKILL :</label>
+                <input type="text" id="inputSkillHave" name="skill_have" class="form-input"
+                  placeholder="e.g. Python, Guitar, Photography" required maxlength="200" />
+                <span class="form-hint">Which skill that you share with other?</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inputSkillWant">🟡 SKILL I WANT :</label>
+                <input type="text" id="inputSkillWant" name="skill_want" class="form-input"
+                  placeholder="e.g. Singing, Spanish, UI Design" required maxlength="200" />
+                <span class="form-hint">What would you love to learn?</span>
+              </div>
+
+              <div class="form-group full-width">
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-lg"
+                  aria-label="Register and join SkillSwap">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span class="btn-text"> Join SkillXchange</span>
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="stats-bar" id="statsBar" aria-live="polite">
+        <div class="stat-item">
+          <span class="stat-num" id="statTotal">0</span>
+          <span>MEMBERS</span>
+        </div>
+        <div class="stat-item">
+          <span>🟢 Teaching &amp; 🟡 Learning every day</span>
+        </div>
+      </div>
+
+      <section class="users-section" id="usersSection" aria-labelledby="usersTitle">
+
+        <div class="users-toolbar">
+          <div class="section-header" style="margin-bottom:0;">
+            <div class="section-icon teal" aria-hidden="true">👥</div>
+            <div>
+              <h2 class="section-title" id="usersTitle">COMMUNITY MEMBERS</h2>
+              <p class="section-subtitle">Click "Find Matches" on any card to discover learners</p>
+            </div>
+          </div>
+
+          <div class="search-bar-wrapper">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search by skill…"
+              aria-label="Search users by skill" maxlength="100" />
+          </div>
+        </div>
+
+        <div class="users-grid stagger" id="usersGrid" role="list" aria-label="Registered users">
+        </div>
+
+      </section>
+
+      <section class="matches-section hidden" id="matchesSection" aria-labelledby="matchesTitle">
+        <div class="glass-card match-panel">
+          <div class="section-header">
+            <div class="section-icon amber" aria-hidden="true">🎯</div>
+            <div>
+              <h2 class="section-title" id="matchesTitle">Matches</h2>
+              <p class="section-subtitle" id="matchesSubtitle"></p>
+            </div>
+          </div>
+          <div id="matchesContent">
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by team <strong>HTML · CSS · JavaScript · PHP · MySQL</strong></p>
+      <p style="margin-top:6px;">© 2026 SkillXchange — All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <script src="script.js"></script>
+</body>
+
+</html>
